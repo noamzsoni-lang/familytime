@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FamilyTime</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f0ff;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+      color: #292344;
+    }
+    h1 {
+      color: #7355c9;
+      font-size: 34px;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      margin: 15px auto;
+      border-radius: 18px;
+      max-width: 420px;
+      box-shadow: 0 3px 12px #00000012;
+    }
+    button {
+      background: #7355c9;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size: 16px;
+      margin: 6px;
+    }
+    input {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      width: 80%;
+      font-size: 16px;
+    }
+    .event {
+      background: #f3f0ff;
+      padding: 12px;
+      margin: 8px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>FamilyTime ❤️</h1>
+  <p>היומן המשפחתי שלנו</p>
+
+  <div class="card">
+    <h2>📅 הוספת אירוע</h2>
+    <input id="eventName" placeholder="מה האירוע?">
+    <br><br>
+    <input id="eventDate" type="date">
+    <br><br>
+    <button onclick="addEvent()">הוסף אירוע</button>
+  </div>
+
+  <div class="card">
+    <h2>📌 האירועים שלנו</h2>
+    <div id="events">
+      עדיין אין אירועים
+    </div>
+  </div>
+
+  <script>
+    let events = [];
+
+    function addEvent() {
+      const name = document.getElementById("eventName").value;
+      const date = document.getElementById("eventDate").value;
+
+      if (!name || !date) {
+        alert("צריך למלא שם אירוע ותאריך");
+        return;
+      }
+
+      events.push({name, date});
+      events.sort((a, b) => a.date.localeCompare(b.date));
+
+      document.getElementById("eventName").value = "";
+      document.getElementById("eventDate").value = "";
+
+      showEvents();
+    }
+
+    function showEvents() {
+      const container = document.getElementById("events");
+      container.innerHTML = "";
+
+      events.forEach(event => {
+        const item = document.createElement("div");
+        item.className = "event";
+        item.textContent = event.name + " – " + event.date;
+        container.appendChild(item);
+      });
+    }
+  </script>
+
+</body>
+</html>
